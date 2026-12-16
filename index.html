@@ -86,14 +86,14 @@
     .top-music-bar {
       position: sticky;
       top: 10px;
-      z-index: 15;
+      z-index: 25;
       max-width: 490px;
       margin: 0 auto 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(34, 4, 13, 0.85);
+      background: rgba(34, 4, 13, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(248, 210, 138, 0.35);
@@ -124,17 +124,11 @@
       font-weight: 800;
       font-size: 0.84rem;
       cursor: pointer;
-      animation: pulseBtn 2.2s infinite;
+      touch-action: manipulation;
     }
 
     .music-icon-btn.playing {
-      animation: none;
       background: linear-gradient(135deg, #ffd1e0, #ff8fab);
-    }
-
-    @keyframes pulseBtn {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 122, 162, 0.55); }
-      50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(255, 122, 162, 0); }
     }
 
     .screen {
@@ -142,8 +136,8 @@
       max-width: 490px;
       margin: 0 auto;
       position: relative;
-      z-index: 2;
-      animation: fadeScreen 0.32s ease;
+      z-index: 5;
+      animation: fadeScreen 0.3s ease;
     }
 
     .screen.active {
@@ -151,7 +145,7 @@
     }
 
     @keyframes fadeScreen {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -262,6 +256,7 @@
       font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
       transition: transform 0.16s ease, background 0.2s ease;
     }
 
@@ -468,12 +463,12 @@
       text-decoration: underline;
       cursor: pointer;
       padding: 6px 16px;
+      touch-action: manipulation;
     }
   </style>
 </head>
 <body>
 
-  <!-- خلفية عنابية حمراء تتحرك مع حركة الشاشة -->
   <div class="motion-bg" id="motionBg">
     <div class="glow-orb orb-1"></div>
     <div class="glow-orb orb-2"></div>
@@ -484,17 +479,15 @@
     <span class="float-item" style="top: 82%; right: 16%; animation-delay: -5.3s;">🎀</span>
   </div>
 
-  <!-- أيقونة الأغنية (حالة حب - Elissa) مع الدخلة -->
   <div class="top-music-bar">
     <div class="music-title">🎶 حالة حب • Elissa</div>
-    <button class="music-icon-btn" id="musicBtn" type="button" onclick="toggleMusic()">
+    <button class="music-icon-btn" id="musicBtn" type="button">
       <span id="musicStateIcon">🎵</span>
       <span id="musicStateText">شغّل الأغنية</span>
     </button>
     <audio id="sirineAudio" src="song.mp3" loop></audio>
   </div>
 
-  <!-- الواجهة الترحيبية الرئيسية -->
   <section class="screen active" id="screen-welcome">
     <div class="welcome-card">
       <div class="date-tag">✨ 21 ديسمبر • يوم سيرين ✨</div>
@@ -518,13 +511,12 @@
     </div>
 
     <div class="nav-grid">
-      <button class="nav-btn wide-btn" type="button" onclick="goScreen('screen-letter')">💌 رسالتي الرئيسية ليك يا سيرين</button>
-      <button class="nav-btn" type="button" onclick="goScreen('screen-memories')">📸 صور الذكريات (5)</button>
-      <button class="nav-btn" type="button" onclick="goScreen('screen-traits')">✨ مميزاتها</button>
+      <button class="nav-btn wide-btn" type="button" data-target="screen-letter">💌 رسالتي الرئيسية ليك يا سيرين</button>
+      <button class="nav-btn" type="button" data-target="screen-memories">📸 صور الذكريات (5)</button>
+      <button class="nav-btn" type="button" data-target="screen-traits">✨ مميزاتها</button>
     </div>
   </section>
 
-  <!-- قسم صور الذكريات المعلقة بخيط ومشابك -->
   <section class="screen" id="screen-memories">
     <h2 class="section-heading">📸 ذكرياتنا المعلقة ❤️✨</h2>
 
@@ -575,11 +567,10 @@
     </div>
 
     <div class="back-area">
-      <button class="back-btn" type="button" onclick="goScreen('screen-welcome')">back</button>
+      <button class="back-btn" type="button" data-target="screen-welcome">back</button>
     </div>
   </section>
 
-  <!-- قسم كتابة وإضافة مميزات سيرين -->
   <section class="screen" id="screen-traits">
     <h2 class="section-heading">✨ مميزات سيرين 🌷</h2>
     <div class="traits-panel">
@@ -593,26 +584,24 @@
           id="traitInput"
           class="trait-input"
           placeholder="اكتب ميزة جديدة هنا..."
-          onkeydown="if(event.key==='Enter') addTrait()"
         />
-        <button class="add-trait-btn" type="button" onclick="addTrait()">إضافة</button>
+        <button class="add-trait-btn" id="addTraitBtn" type="button">إضافة</button>
       </div>
 
       <ul class="trait-list" id="traitList"></ul>
 
       <div style="margin-top: 14px; text-align: center;">
-        <button class="nav-btn" type="button" style="padding: 9px 16px; font-size: 0.88rem;" onclick="copyTraitsList()">
+        <button class="nav-btn" id="copyTraitsBtn" type="button" style="padding: 9px 16px; font-size: 0.88rem;">
           📋 نسخ المميزات
         </button>
       </div>
     </div>
 
     <div class="back-area">
-      <button class="back-btn" type="button" onclick="goScreen('screen-welcome')">back</button>
+      <button class="back-btn" type="button" data-target="screen-welcome">back</button>
     </div>
   </section>
 
-  <!-- القسم الرئيسي الخاص بالرسالة الموجهة لسيرين -->
   <section class="screen" id="screen-letter">
     <h2 class="section-heading">💌 رسالتي ليك يا سيرين ❤️</h2>
     <div class="letter-frame">
@@ -622,57 +611,94 @@
     </div>
 
     <div class="back-area">
-      <button class="back-btn" type="button" onclick="goScreen('screen-welcome')">back</button>
+      <button class="back-btn" type="button" data-target="screen-welcome">back</button>
     </div>
   </section>
 
   <script>
-    function goScreen(targetId) {
-      document.querySelectorAll('.screen').forEach(sec => sec.classList.remove('active'));
-      document.getElementById(targetId).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    let lastScrollY = window.scrollY;
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      const offsetY = Math.max(-28, Math.min(28, (y - lastScrollY) * 0.45));
-      document.documentElement.style.setProperty('--parallax-y', `${-offsetY}px`);
-    }, { passive: true });
-
-    window.addEventListener('touchmove', (e) => {
-      if (!e.touches.length) return;
-      const t = e.touches[0];
-      const nx = ((t.clientX / window.innerWidth) - 0.5) * -22;
-      const ny = ((t.clientY / window.innerHeight) - 0.5) * -22;
-      document.documentElement.style.setProperty('--parallax-x', `${nx.toFixed(1)}px`);
-      document.documentElement.style.setProperty('--parallax-y', `${ny.toFixed(1)}px`);
-    }, { passive: true });
-
-    function updateCountdown() {
-      const now = new Date();
-      let target = new Date(now.getFullYear(), 11, 21, 0, 0, 0);
-      if (now > new Date(now.getFullYear(), 11, 21, 23, 59, 59)) {
-        target = new Date(now.getFullYear() + 1, 11, 21, 0, 0, 0);
+    (function () {
+      function showScreen(targetId) {
+        const screens = document.querySelectorAll('.screen');
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        screens.forEach(function (sec) {
+          sec.classList.remove('active');
+        });
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      const isBirthday = now.getMonth() === 11 && now.getDate() === 21;
-      const heading = document.getElementById('countdownHeading');
+      document.querySelectorAll('[data-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const dest = btn.getAttribute('data-target');
+          showScreen(dest);
+        });
+      });
 
-      if (isBirthday) {
-        heading.textContent = '🎉 اليوم هو 21 ديسمبر! كل عام وأنت حبيبتي يا سيرين 🎉';
-        ['cd-d', 'cd-h', 'cd-m', 'cd-s'].forEach(id => document.getElementById(id).textContent = '00');
-        return;
+      function tickCountdown() {
+        const dEl = document.getElementById('cd-d');
+        const hEl = document.getElementById('cd-h');
+        const mEl = document.getElementById('cd-m');
+        const sEl = document.getElementById('cd-s');
+        const headingEl = document.getElementById('countdownHeading');
+        if (!dEl || !hEl || !mEl || !sEl) return;
+
+        const now = new Date();
+        let year = now.getFullYear();
+        let target = new Date(year, 11, 21, 0, 0, 0);
+        const endOfDec21 = new Date(year, 11, 21, 23, 59, 59);
+        if (now > endOfDec21) {
+          target = new Date(year + 1, 11, 21, 0, 0, 0);
+        }
+
+        const isDec21 = now.getMonth() === 11 && now.getDate() === 21;
+        if (isDec21) {
+          if (headingEl) {
+            headingEl.textContent = '🎉 اليوم هو 21 ديسمبر! كل عام وأنت حبيبتي يا سيرين 🎉';
+          }
+          dEl.textContent = '00';
+          hEl.textContent = '00';
+          mEl.textContent = '00';
+          sEl.textContent = '00';
+          return;
+        }
+
+        if (headingEl) {
+          headingEl.textContent = '⏳ الوقت المتبقي ليوم 21 ديسمبر';
+        }
+
+        const diff = Math.max(0, target.getTime() - now.getTime());
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff / 3600000) % 24);
+        const mins = Math.floor((diff / 60000) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        dEl.textContent = String(days).padStart(2, '0');
+        hEl.textContent = String(hours).padStart(2, '0');
+        mEl.textContent = String(mins).padStart(2, '0');
+        sEl.textContent = String(secs).padStart(2, '0');
       }
 
-      heading.textContent = '⏳ الوقت المتبقي ليوم 21 ديسمبر';
-      const diff = Math.max(0, target - now);
-      document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('cd-h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-      document.getElementById('cd-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-      document.getElementById('cd-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
 
-    const TRAIT_STORAGE = 'sirine_traits_li
+      const STORAGE_KEY = 'sirine_traits_list_v2';
+      let traits = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        traits = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(traits)) traits = [];
+      } catch (e) {
+        traits = [];
+      }
+
+      function escapeHtml(txt) {
+        return String(txt)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function paintTraits() {
+        const list
