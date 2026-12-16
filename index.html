@@ -9,15 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --wine-dark: #1c0309;
-      --burgundy: #3d0716;
-      --crimson: #6e0e26;
+      --bg-dark: #190309;
+      --bg-mid: #3a0716;
+      --bg-accent: #680d25;
       --rose: #ff7aa2;
-      --rose-light: #ffd1e0;
+      --rose-soft: #ffd2e1;
       --gold: #f8d28a;
-      --cream: #fff5ec;
-      --parallax-x: 0px;
-      --parallax-y: 0px;
+      --cream: #fff6ed;
     }
 
     * {
@@ -31,59 +29,58 @@
       font-family: 'Cairo', sans-serif;
       color: var(--cream);
       background:
-        radial-gradient(circle at 20% 15%, rgba(214, 36, 76, 0.35), transparent 48%),
-        radial-gradient(circle at 85% 25%, rgba(248, 210, 138, 0.16), transparent 45%),
-        linear-gradient(160deg, var(--wine-dark), var(--burgundy) 52%, var(--crimson));
+        radial-gradient(circle at 18% 14%, rgba(224, 42, 86, 0.32), transparent 48%),
+        radial-gradient(circle at 86% 24%, rgba(248, 210, 138, 0.15), transparent 45%),
+        linear-gradient(160deg, var(--bg-dark), var(--bg-mid) 52%, var(--bg-accent));
       overflow-x: hidden;
       padding: 18px 15px 60px;
       position: relative;
     }
 
-    .motion-bg {
+    .ambient-layer {
       position: fixed;
-      inset: -30px;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
-      transform: translate3d(var(--parallax-x), var(--parallax-y), 0);
-      transition: transform 0.25s ease-out;
+      overflow: hidden;
     }
 
-    .glow-orb {
+    .ambient-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(42px);
-      opacity: 0.45;
+      filter: blur(44px);
+      opacity: 0.42;
     }
 
-    .orb-1 {
+    .orb-top {
       width: 240px;
       height: 240px;
       background: #9e1134;
-      top: 6%;
-      right: -40px;
+      top: 5%;
+      right: -45px;
     }
 
-    .orb-2 {
+    .orb-bottom {
       width: 260px;
       height: 260px;
-      background: #5c071b;
-      bottom: 10%;
+      background: #570619;
+      bottom: 8%;
       left: -60px;
     }
 
-    .float-item {
+    .floating-icon {
       position: absolute;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       opacity: 0.55;
-      animation: drift 7s ease-in-out infinite;
+      animation: floatGentle 7s ease-in-out infinite;
     }
 
-    @keyframes drift {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-14px) rotate(8deg); }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-13px) rotate(8deg); }
     }
 
-    .top-music-bar {
+    .music-bar {
       position: sticky;
       top: 10px;
       z-index: 25;
@@ -93,7 +90,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(34, 4, 13, 0.88);
+      background: rgba(31, 4, 12, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(248, 210, 138, 0.35);
@@ -102,543 +99,10 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     }
 
-    .music-title {
+    .music-label {
       font-size: 0.86rem;
-      color: var(--rose-light);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .music-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #ff6b9d, #f8d28a);
-      color: #26030d;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .music-icon-btn.playing {
-      background: linear-gradient(135deg, #ffd1e0, #ff8fab);
-    }
-
-    .screen {
-      display: none;
-      max-width: 490px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 5;
-      animation: fadeScreen 0.3s ease;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    @keyframes fadeScreen {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .welcome-card {
-      background: rgba(255, 242, 246, 0.09);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(255, 155, 185, 0.35);
-      border-radius: 26px;
-      padding: 24px 19px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-      text-align: center;
-    }
-
-    .date-tag {
-      display: inline-block;
-      background: rgba(248, 210, 138, 0.14);
-      border: 1px solid rgba(248, 210, 138, 0.38);
-      color: var(--gold);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .welcome-lines {
-      font-family: 'Amiri', serif;
-      font-size: 1.32rem;
-      line-height: 1.95;
-      color: var(--cream);
-      text-align: center;
-    }
-
-    .welcome-lines p {
-      margin-bottom: 12px;
-    }
-
-    .welcome-lines p:last-child {
-      margin-bottom: 0;
-      color: var(--rose-light);
-      font-weight: 700;
-      font-size: 1.38rem;
-    }
-
-    .countdown-box {
-      margin-top: 16px;
-      background: rgba(24, 3, 9, 0.55);
-      border: 1px solid rgba(255, 177, 202, 0.25);
-      border-radius: 22px;
-      padding: 15px 12px;
-      text-align: center;
-    }
-
-    .countdown-title {
-      font-size: 0.92rem;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .timer-box {
-      background: rgba(110, 14, 38, 0.35);
-      border: 1px solid rgba(255, 209, 224, 0.18);
-      border-radius: 14px;
-      padding: 9px 4px;
-    }
-
-    .timer-val {
-      display: block;
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--rose-light);
-    }
-
-    .timer-lbl {
-      font-size: 0.76rem;
-      color: var(--cream);
-      opacity: 0.88;
-    }
-
-    .nav-grid {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-    }
-
-    .nav-btn.wide-btn {
-      grid-column: span 2;
-      background: linear-gradient(135deg, rgba(168, 22, 58, 0.78), rgba(105, 11, 34, 0.88));
-      border-color: rgba(248, 210, 138, 0.45);
-    }
-
-    .nav-btn {
-      font-family: 'Cairo', sans-serif;
-      background: rgba(255, 242, 246, 0.1);
-      color: var(--cream);
-      border: 1px solid rgba(255, 190, 210, 0.3);
-      border-radius: 18px;
-      padding: 14px 12px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.16s ease, background 0.2s ease;
-    }
-
-    .nav-btn:active {
-      transform: scale(0.97);
-      background: rgba(255, 122, 162, 0.24);
-    }
-
-    .section-heading {
-      font-family: 'Amiri', serif;
-      font-size: 1.85rem;
-      text-align: center;
-      color: var(--rose-light);
-      margin-bottom: 14px;
-    }
-
-    .clothesline-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .line-row {
-      position: relative;
-      padding-top: 18px;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .line-row::before {
-      content: "";
-      position: absolute;
-      top: 12px;
-      left: 4%;
-      right: 4%;
-      height: 2.5px;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--rose-light), var(--gold), transparent);
-      border-radius: 999px;
-      z-index: 1;
-    }
-
-    .photo-card {
-      position: relative;
-      z-index: 2;
-      width: 144px;
-      background: #fff7ee;
-      color: #38101c;
-      padding: 8px 8px 12px;
-      border-radius: 8px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
-      text-align: center;
-      animation: sway 4.5s ease-in-out infinite;
-    }
-
-    .photo-card:nth-child(even) {
-      animation-delay: -1.8s;
-    }
-
-    @keyframes sway {
-      0%, 100% { transform: rotate(-2deg) translateY(0px); }
-      50% { transform: rotate(2deg) translateY(3px); }
-    }
-
-    .pin-clip {
-      width: 12px;
-      height: 22px;
-      background: linear-gradient(180deg, #f8d28a, #b57c3a);
-      border-radius: 3px;
-      margin: -18px auto 6px;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
-    }
-
-    .photo-frame {
-      width: 100%;
-      height: 122px;
-      border-radius: 5px;
-      background: #edd5de;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      color: #6d1931;
+      color: var(--rose-soft);
       font-weight: 700;
     }
 
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-caption {
-      margin-top: 7px;
-      font-family: 'Amiri', serif;
-      font-size: 0.98rem;
-      line-height: 1.35;
-      color: #4f1224;
-    }
-
-    .traits-panel {
-      background: rgba(255, 242, 246, 0.09);
-      border: 1px solid rgba(255, 177, 202, 0.28);
-      border-radius: 24px;
-      padding: 20px 16px;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .trait-input {
-      flex: 1;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.94rem;
-      padding: 11px 13px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 209, 224, 0.35);
-      background: rgba(22, 3, 8, 0.6);
-      color: var(--cream);
-      outline: none;
-    }
-
-    .trait-input::placeholder {
-      color: rgba(255, 245, 236, 0.55);
-    }
-
-    .add-trait-btn {
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 0.9rem;
-      padding: 0 15px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #ff7aa2, #f8d28a);
-      color: #26030d;
-      cursor: pointer;
-    }
-
-    .trait-list {
-      list-style: none;
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .trait-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(255, 245, 236, 0.08);
-      border: 1px solid rgba(255, 190, 210, 0.2);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-family: 'Amiri', serif;
-      font-size: 1.2rem;
-    }
-
-    .remove-btn {
-      background: none;
-      border: none;
-      color: var(--rose);
-      font-size: 1rem;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-
-    .letter-frame {
-      background: #fff7ee;
-      color: #3a101d;
-      border: 6px double #b36b47;
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      text-align: center;
-    }
-
-    .letter-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.32rem;
-      line-height: 1.95;
-      color: #3a101d;
-    }
-
-    .back-area {
-      margin-top: 22px;
-      text-align: center;
-    }
-
-    .back-btn {
-      background: none;
-      border: none;
-      color: var(--rose-light);
-      font-family: 'Amiri', serif;
-      font-style: italic;
-      font-size: 1.5rem;
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 6px 16px;
-      touch-action: manipulation;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="motion-bg" id="motionBg">
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <span class="float-item" style="top: 12%; right: 10%; animation-delay: 0s;">❤️</span>
-    <span class="float-item" style="top: 24%; left: 12%; animation-delay: -1.5s;">🌹</span>
-    <span class="float-item" style="top: 48%; right: 8%; animation-delay: -2.8s;">✨</span>
-    <span class="float-item" style="top: 66%; left: 14%; animation-delay: -4.1s;">💖</span>
-    <span class="float-item" style="top: 82%; right: 16%; animation-delay: -5.3s;">🎀</span>
-  </div>
-
-  <div class="top-music-bar">
-    <div class="music-title">🎶 حالة حب • Elissa</div>
-    <button class="music-icon-btn" id="musicBtn" type="button">
-      <span id="musicStateIcon">🎵</span>
-      <span id="musicStateText">شغّل الأغنية</span>
-    </button>
-    <audio id="sirineAudio" src="song.mp3" loop preload="none"></audio>
-  </div>
-
-  <section class="screen active" id="screen-welcome">
-    <div class="welcome-card">
-      <div class="date-tag">✨ 21 ديسمبر • يوم سيرين ✨</div>
-      <div class="welcome-lines">
-        <p>أهلا بيوم ميلاد أجمل إنسانة في حياتي ❤️</p>
-        <p>أهلا باليوم اللي زادت فيه للدنيا إنسانة ما تشبه حتى واحد واللي قدرت تحتل مكانة في قلبي ما يقدر حتى إنسان يوصلها</p>
-        <p>اليوم مش مجرد تاريخ جديد بل هو اليوم اللي نحتفل فيه بوجودك وبكل لحظة حلوة جمعتني بيك</p>
-        <p>مرحبا بعيد ميلادك يا سيرين ومرحبا بفرحة قلبي في يومك يا أجمل أقداري وأحلى ما تمنيت</p>
-        <p>كل عام وأنت حبيبتي وكل عام وأنا أحبك أكثر من العام اللي قبله ❤️</p>
-      </div>
-    </div>
-
-    <div class="countdown-box">
-      <div class="countdown-title" id="countdownHeading">⏳ الوقت المتبقي ليوم 21 ديسمبر</div>
-      <div class="timer-grid">
-        <div class="timer-box"><span class="timer-val" id="cd-d">00</span><span class="timer-lbl">أيام</span></div>
-        <div class="timer-box"><span class="timer-val" id="cd-h">00</span><span class="timer-lbl">ساعات</span></div>
-        <div class="timer-box"><span class="timer-val" id="cd-m">00</span><span class="timer-lbl">دقائق</span></div>
-        <div class="timer-box"><span class="timer-val" id="cd-s">00</span><span class="timer-lbl">ثواني</span></div>
-      </div>
-    </div>
-
-    <div class="nav-grid">
-      <button class="nav-btn wide-btn" type="button" data-target="screen-letter">💌 رسالتي الرئيسية ليك يا سيرين</button>
-      <button class="nav-btn" type="button" data-target="screen-memories">📸 صور الذكريات (5)</button>
-      <button class="nav-btn" type="button" data-target="screen-traits">✨ مميزاتها</button>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-memories">
-    <h2 class="section-heading">📸 ذكرياتنا المعلقة ❤️✨</h2>
-
-    <div class="clothesline-wrap">
-      <div class="line-row">
-        <div class="photo-card">
-          <div class="pin-clip"></div>
-          <div class="photo-frame">
-            <img src="photo1.jpg" alt="اول مرة عرفت بلي تحبيني" onerror="this.style.display='none'; this.parentElement.textContent='photo1.jpg';" />
-          </div>
-          <div class="photo-caption">اول مرة عرفت بلي تحبيني</div>
-        </div>
-
-        <div class="photo-card">
-          <div class="pin-clip"></div>
-          <div class="photo-frame">
-            <img src="photo2.jpg" alt="المنزل الجميل تاعنا" onerror="this.style.display='none'; this.parentElement.textContent='photo2.jpg';" />
-          </div>
-          <div class="photo-caption">المنزل الجميل تاعنا</div>
-        </div>
-
-        <div class="photo-card">
-          <div class="pin-clip"></div>
-          <div class="photo-frame">
-            <img src="photo3.jpg" alt="قلبنا المشترك" onerror="this.style.display='none'; this.parentElement.textContent='photo3.jpg';" />
-          </div>
-          <div class="photo-caption">قلبنا المشترك</div>
-        </div>
-      </div>
-
-      <div class="line-row">
-        <div class="photo-card">
-          <div class="pin-clip"></div>
-          <div class="photo-frame">
-            <img src="photo4.jpg" alt="صورة بقات عالقة في مخي" onerror="this.style.display='none'; this.parentElement.textContent='photo4.jpg';" />
-          </div>
-          <div class="photo-caption">صورة بقات عالقة في مخي</div>
-        </div>
-
-        <div class="photo-card">
-          <div class="pin-clip"></div>
-          <div class="photo-frame">
-            <img src="photo5.jpg" alt="ذكرى 5" onerror="this.style.display='none'; this.parentElement.textContent='photo5.jpg';" />
-          </div>
-          <div class="photo-caption">ذكرى 5 💖</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="back-area">
-      <button class="back-btn" type="button" data-target="screen-welcome">back</button>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-traits">
-    <h2 class="section-heading">✨ مميزات سيرين 🌷</h2>
-    <div class="traits-panel">
-      <p style="text-align:center; font-size:0.9rem; color: var(--gold);">
-        اكتب هنا مميزاتها وأضفها للقائمة لتجربها وتنسخها بسهولة
-      </p>
-
-      <div class="input-row">
-        <input
-          type="text"
-          id="traitInput"
-          class="trait-input"
-          placeholder="اكتب ميزة جديدة هنا..."
-        />
-        <button class="add-trait-btn" id="addTraitBtn" type="button">إضافة</button>
-      </div>
-
-      <ul class="trait-list" id="traitList"></ul>
-
-      <div style="margin-top: 14px; text-align: center;">
-        <button class="nav-btn" id="copyTraitsBtn" type="button" style="padding: 9px 16px; font-size: 0.88rem;">
-          📋 نسخ المميزات
-        </button>
-      </div>
-    </div>
-
-    <div class="back-area">
-      <button class="back-btn" type="button" data-target="screen-welcome">back</button>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-letter">
-    <h2 class="section-heading">💌 رسالتي ليك يا سيرين ❤️</h2>
-    <div class="letter-frame">
-      <p class="letter-text" id="personalLetter">
-        يا سيرين، وجودك في حياتي نعمة كبيرة نحمد ربي عليها في كل وقت. في يوم 21 ديسمبر نتمنى لك راحة البال، وفرحة تدوم، وأياماً حلوة تشبه قلبك الطيب وتبقى بيننا أحلى الذكريات دائماً ❤️✨
-      </p>
-    </div>
-
-    <div class="back-area">
-      <button class="back-btn" type="button" data-target="screen-welcome">back</button>
-    </div>
-  </section>
-
-  <script>
-    (function () {
-      function showScreen(targetId) {
-        const screens = document.querySelectorAll('.screen');
-        const target = document.getElementById(targetId);
-        if (!target) return;
-        screens.forEach(function (sec) {
-          sec.classList.remove('active');
-        });
-        target.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      document.querySelectorAll('[data-target]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const dest = btn.getAttribute('data-target');
-          showScreen(dest);
-        });
-      });
-
-      function tickCountdown() {
-        const dEl = document.getElementById('cd-d');
-        const hEl = document.getElementById('cd-h');
-        const mEl = document.getElementById('cd-m');
-        const sEl = document.getElementById('cd-s');
-        const headingEl = document.
-  
+    
