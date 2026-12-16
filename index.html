@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>21 ديسمبر • ليلة سيرين</title>
+  <title>سيرين • 21 ديسمبر</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-1: #1a0914;
-      --bg-2: #3b1029;
-      --bg-3: #6b1d45;
-      --rose: #ff75a0;
-      --rose-soft: #ffc2d4;
-      --gold: #ffd6a5;
-      --card: rgba(255, 240, 246, 0.08);
-      --border: rgba(255, 194, 212, 0.25);
-      --text: #fff7fa;
-      --muted: #f5cddb;
+      --wine-dark: #1c0309;
+      --burgundy: #3d0716;
+      --crimson: #6e0e26;
+      --rose: #ff7aa2;
+      --rose-light: #ffd1e0;
+      --gold: #f8d28a;
+      --cream: #fff5ec;
+      --parallax-x: 0px;
+      --parallax-y: 0px;
     }
 
     * {
@@ -30,415 +29,650 @@
     body {
       min-height: 100vh;
       font-family: 'Cairo', sans-serif;
-      color: var(--text);
+      color: var(--cream);
       background:
-        radial-gradient(circle at 15% 15%, rgba(255, 117, 160, 0.28), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(255, 214, 165, 0.18), transparent 45%),
-        linear-gradient(155deg, var(--bg-1), var(--bg-2) 52%, var(--bg-3));
+        radial-gradient(circle at 20% 15%, rgba(214, 36, 76, 0.35), transparent 48%),
+        radial-gradient(circle at 85% 25%, rgba(248, 210, 138, 0.16), transparent 45%),
+        linear-gradient(160deg, var(--wine-dark), var(--burgundy) 52%, var(--crimson));
       overflow-x: hidden;
+      padding: 18px 15px 60px;
       position: relative;
-      padding: 24px 16px 56px;
     }
 
-    .hearts-layer {
+    .motion-bg {
       position: fixed;
-      inset: 0;
+      inset: -30px;
       pointer-events: none;
-      overflow: hidden;
       z-index: 0;
+      transform: translate3d(var(--parallax-x), var(--parallax-y), 0);
+      transition: transform 0.25s ease-out;
     }
 
-    .floating-heart {
+    .glow-orb {
       position: absolute;
-      bottom: -40px;
-      color: rgba(255, 158, 187, 0.45);
-      animation: floatUp linear infinite;
-      user-select: none;
+      border-radius: 50%;
+      filter: blur(42px);
+      opacity: 0.45;
     }
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) translateX(0) scale(0.85) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.75;
-      }
-      85% {
-        opacity: 0.6;
-      }
-      100% {
-        transform: translateY(-110vh) translateX(22px) scale(1.15) rotate(18deg);
-        opacity: 0;
-      }
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      background: #9e1134;
+      top: 6%;
+      right: -40px;
     }
 
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 520px;
-      margin: 0 auto;
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: #5c071b;
+      bottom: 10%;
+      left: -60px;
+    }
+
+    .float-item {
+      position: absolute;
+      font-size: 1.25rem;
+      opacity: 0.55;
+      animation: drift 7s ease-in-out infinite;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    .top-music-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 15;
+      max-width: 490px;
+      margin: 0 auto 14px;
       display: flex;
-      flex-direction: column;
-      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(34, 4, 13, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(248, 210, 138, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     }
 
-    .glass-card {
-      background: var(--card);
+    .music-title {
+      font-size: 0.86rem;
+      color: var(--rose-light);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .music-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ff6b9d, #f8d28a);
+      color: #26030d;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      animation: pulseBtn 2.2s infinite;
+    }
+
+    .music-icon-btn.playing {
+      animation: none;
+      background: linear-gradient(135deg, #ffd1e0, #ff8fab);
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 122, 162, 0.55); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(255, 122, 162, 0); }
+    }
+
+    .screen {
+      display: none;
+      max-width: 490px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      animation: fadeScreen 0.32s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeScreen {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-card {
+      background: rgba(255, 242, 246, 0.09);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
+      border: 1.5px solid rgba(255, 155, 185, 0.35);
       border-radius: 26px;
-      padding: 24px 20px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .hero {
+      padding: 24px 19px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
       text-align: center;
-      background:
-        radial-gradient(circle at top, rgba(255, 117, 160, 0.24), transparent 70%),
-        var(--card);
     }
 
-    .badge {
+    .date-tag {
       display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
+      background: rgba(248, 210, 138, 0.14);
+      border: 1px solid rgba(248, 210, 138, 0.38);
+      color: var(--gold);
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--gold);
-      background: rgba(255, 214, 165, 0.12);
-      border: 1px solid rgba(255, 214, 165, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
       margin-bottom: 14px;
     }
 
-    h1 {
+    .welcome-lines {
       font-family: 'Amiri', serif;
-      font-size: 2.35rem;
-      line-height: 1.25;
-      color: #ffffff;
-      text-shadow: 0 4px 22px rgba(255, 117, 160, 0.45);
-      margin-bottom: 10px;
+      font-size: 1.32rem;
+      line-height: 1.95;
+      color: var(--cream);
+      text-align: center;
     }
 
-    .subtitle {
-      color: var(--rose-soft);
-      font-size: 1rem;
-      line-height: 1.75;
+    .welcome-lines p {
+      margin-bottom: 12px;
     }
 
-    .date-pill {
-      margin-top: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 16px;
-      background: rgba(255, 117, 160, 0.14);
-      border: 1px solid rgba(255, 117, 160, 0.3);
-      font-size: 0.95rem;
+    .welcome-lines p:last-child {
+      margin-bottom: 0;
+      color: var(--rose-light);
       font-weight: 700;
-      color: #ffe5ee;
+      font-size: 1.38rem;
+    }
+
+    .countdown-box {
+      margin-top: 16px;
+      background: rgba(24, 3, 9, 0.55);
+      border: 1px solid rgba(255, 177, 202, 0.25);
+      border-radius: 22px;
+      padding: 15px 12px;
+      text-align: center;
     }
 
     .countdown-title {
-      text-align: center;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .time-box {
-      background: rgba(20, 6, 15, 0.42);
-      border: 1px solid rgba(255, 194, 212, 0.2);
-      border-radius: 20px;
-      padding: 16px 10px;
-      text-align: center;
-    }
-
-    .time-num {
-      display: block;
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--rose-soft);
-      line-height: 1.1;
-    }
-
-    .time-label {
-      display: block;
-      margin-top: 6px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .status-note {
-      margin-top: 14px;
-      text-align: center;
       font-size: 0.92rem;
-      color: var(--rose-soft);
-      line-height: 1.6;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
-    .actions {
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .timer-box {
+      background: rgba(110, 14, 38, 0.35);
+      border: 1px solid rgba(255, 209, 224, 0.18);
+      border-radius: 14px;
+      padding: 9px 4px;
+    }
+
+    .timer-val {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--rose-light);
+    }
+
+    .timer-lbl {
+      font-size: 0.76rem;
+      color: var(--cream);
+      opacity: 0.88;
+    }
+
+    .nav-grid {
+      margin-top: 16px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 11px;
     }
 
-    button {
+    .nav-btn.wide-btn {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(168, 22, 58, 0.78), rgba(105, 11, 34, 0.88));
+      border-color: rgba(248, 210, 138, 0.45);
+    }
+
+    .nav-btn {
       font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      border: none;
+      background: rgba(255, 242, 246, 0.1);
+      color: var(--cream);
+      border: 1px solid rgba(255, 190, 210, 0.3);
       border-radius: 18px;
-      padding: 14px 14px;
+      padding: 14px 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      transition: transform 0.16s ease, background 0.2s ease;
     }
 
-    button:active {
+    .nav-btn:active {
       transform: scale(0.97);
+      background: rgba(255, 122, 162, 0.24);
     }
 
-    .btn-celebrate {
-      color: #240716;
-      background: linear-gradient(135deg, #ff9ebb, #ffd6a5);
-      box-shadow: 0 10px 24px rgba(255, 117, 160, 0.35);
-    }
-
-    .btn-music {
-      color: #fff7fa;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 194, 212, 0.32);
-    }
-
-    .letter h2 {
+    .section-heading {
       font-family: 'Amiri', serif;
       font-size: 1.85rem;
-      color: var(--rose-soft);
-      margin-bottom: 12px;
       text-align: center;
+      color: var(--rose-light);
+      margin-bottom: 14px;
     }
 
-    .letter p {
+    .clothesline-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .line-row {
+      position: relative;
+      padding-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .line-row::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 4%;
+      right: 4%;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--rose-light), var(--gold), transparent);
+      border-radius: 999px;
+      z-index: 1;
+    }
+
+    .photo-card {
+      position: relative;
+      z-index: 2;
+      width: 144px;
+      background: #fff7ee;
+      color: #38101c;
+      padding: 8px 8px 12px;
+      border-radius: 8px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      animation: sway 4.5s ease-in-out infinite;
+    }
+
+    .photo-card:nth-child(even) {
+      animation-delay: -1.8s;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(2deg) translateY(3px); }
+    }
+
+    .pin-clip {
+      width: 12px;
+      height: 22px;
+      background: linear-gradient(180deg, #f8d28a, #b57c3a);
+      border-radius: 3px;
+      margin: -18px auto 6px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .photo-frame {
+      width: 100%;
+      height: 122px;
+      border-radius: 5px;
+      background: #edd5de;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: #6d1931;
+      font-weight: 700;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      margin-top: 7px;
       font-family: 'Amiri', serif;
-      font-size: 1.25rem;
-      line-height: 1.9;
-      color: var(--text);
+      font-size: 0.98rem;
+      line-height: 1.35;
+      color: #4f1224;
+    }
+
+    .traits-panel {
+      background: rgba(255, 242, 246, 0.09);
+      border: 1px solid rgba(255, 177, 202, 0.28);
+      border-radius: 24px;
+      padding: 20px 16px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .trait-input {
+      flex: 1;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.94rem;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 209, 224, 0.35);
+      background: rgba(22, 3, 8, 0.6);
+      color: var(--cream);
+      outline: none;
+    }
+
+    .trait-input::placeholder {
+      color: rgba(255, 245, 236, 0.55);
+    }
+
+    .add-trait-btn {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0 15px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #ff7aa2, #f8d28a);
+      color: #26030d;
+      cursor: pointer;
+    }
+
+    .trait-list {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .trait-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 245, 236, 0.08);
+      border: 1px solid rgba(255, 190, 210, 0.2);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-family: 'Amiri', serif;
+      font-size: 1.2rem;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--rose);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .letter-frame {
+      background: #fff7ee;
+      color: #3a101d;
+      border: 6px double #b36b47;
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
       text-align: center;
     }
 
-    .signature {
-      margin-top: 14px;
-      text-align: left;
+    .letter-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      line-height: 1.95;
+      color: #3a101d;
+    }
+
+    .back-area {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--rose-light);
+      font-family: 'Amiri', serif;
       font-style: italic;
-      color: var(--gold);
-      font-size: 1.05rem;
-    }
-
-    .sparkle-burst {
-      position: fixed;
-      pointer-events: none;
-      font-size: 1.4rem;
-      z-index: 20;
-      animation: popFade 1.1s ease-out forwards;
-    }
-
-    @keyframes popFade {
-      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
-      100% { transform: translate(-50%, -130%) scale(1.45); opacity: 0; }
+      font-size: 1.5rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px 16px;
     }
   </style>
 </head>
 <body>
-  <div class="hearts-layer" id="heartsLayer"></div>
 
-  <main class="container">
-    <section class="glass-card hero">
-      <div class="badge">✨ 21 ديسمبر • ليلة استثنائية ✨</div>
-      <h1>إلى سيرين.. يا أجمل تفصيل</h1>
-      <p class="subtitle">
-        بعض التواريخ لا تمر كباقي الأيام، بل تضيء السنة كلها لأنها ترتبط باسمك.
-      </p>
-      <div class="date-pill">🎂 يوم عيد ميلادك: 21 ديسمبر</div>
-    </section>
+  <!-- خلفية عنابية حمراء تتحرك مع حركة الشاشة -->
+  <div class="motion-bg" id="motionBg">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <span class="float-item" style="top: 12%; right: 10%; animation-delay: 0s;">❤️</span>
+    <span class="float-item" style="top: 24%; left: 12%; animation-delay: -1.5s;">🌹</span>
+    <span class="float-item" style="top: 48%; right: 8%; animation-delay: -2.8s;">✨</span>
+    <span class="float-item" style="top: 66%; left: 14%; animation-delay: -4.1s;">💖</span>
+    <span class="float-item" style="top: 82%; right: 16%; animation-delay: -5.3s;">🎀</span>
+  </div>
 
-    <section class="glass-card">
-      <div class="countdown-title" id="countdownHeading">⏳ الوقت المتبقي ليوم 21 ديسمبر:</div>
-      <div class="grid-4" id="countdownGrid">
-        <div class="time-box">
-          <span class="time-num" id="days">00</span>
-          <span class="time-label">أيام</span>
+  <!-- أيقونة الأغنية (حالة حب - Elissa) مع الدخلة -->
+  <div class="top-music-bar">
+    <div class="music-title">🎶 حالة حب • Elissa</div>
+    <button class="music-icon-btn" id="musicBtn" type="button" onclick="toggleMusic()">
+      <span id="musicStateIcon">🎵</span>
+      <span id="musicStateText">شغّل الأغنية</span>
+    </button>
+    <audio id="sirineAudio" src="song.mp3" loop></audio>
+  </div>
+
+  <!-- الواجهة الترحيبية الرئيسية -->
+  <section class="screen active" id="screen-welcome">
+    <div class="welcome-card">
+      <div class="date-tag">✨ 21 ديسمبر • يوم سيرين ✨</div>
+      <div class="welcome-lines">
+        <p>أهلا بيوم ميلاد أجمل إنسانة في حياتي ❤️</p>
+        <p>أهلا باليوم اللي زادت فيه للدنيا إنسانة ما تشبه حتى واحد واللي قدرت تحتل مكانة في قلبي ما يقدر حتى إنسان يوصلها</p>
+        <p>اليوم مش مجرد تاريخ جديد بل هو اليوم اللي نحتفل فيه بوجودك وبكل لحظة حلوة جمعتني بيك</p>
+        <p>مرحبا بعيد ميلادك يا سيرين ومرحبا بفرحة قلبي في يومك يا أجمل أقداري وأحلى ما تمنيت</p>
+        <p>كل عام وأنت حبيبتي وكل عام وأنا أحبك أكثر من العام اللي قبله ❤️</p>
+      </div>
+    </div>
+
+    <div class="countdown-box">
+      <div class="countdown-title" id="countdownHeading">⏳ الوقت المتبقي ليوم 21 ديسمبر</div>
+      <div class="timer-grid">
+        <div class="timer-box"><span class="timer-val" id="cd-d">00</span><span class="timer-lbl">أيام</span></div>
+        <div class="timer-box"><span class="timer-val" id="cd-h">00</span><span class="timer-lbl">ساعات</span></div>
+        <div class="timer-box"><span class="timer-val" id="cd-m">00</span><span class="timer-lbl">دقائق</span></div>
+        <div class="timer-box"><span class="timer-val" id="cd-s">00</span><span class="timer-lbl">ثواني</span></div>
+      </div>
+    </div>
+
+    <div class="nav-grid">
+      <button class="nav-btn wide-btn" type="button" onclick="goScreen('screen-letter')">💌 رسالتي الرئيسية ليك يا سيرين</button>
+      <button class="nav-btn" type="button" onclick="goScreen('screen-memories')">📸 صور الذكريات (5)</button>
+      <button class="nav-btn" type="button" onclick="goScreen('screen-traits')">✨ مميزاتها</button>
+    </div>
+  </section>
+
+  <!-- قسم صور الذكريات المعلقة بخيط ومشابك -->
+  <section class="screen" id="screen-memories">
+    <h2 class="section-heading">📸 ذكرياتنا المعلقة ❤️✨</h2>
+
+    <div class="clothesline-wrap">
+      <div class="line-row">
+        <div class="photo-card">
+          <div class="pin-clip"></div>
+          <div class="photo-frame">
+            <img src="photo1.jpg" alt="اول مرة عرفت بلي تحبيني" onerror="this.style.display='none'; this.parentElement.textContent='photo1.jpg';" />
+          </div>
+          <div class="photo-caption">اول مرة عرفت بلي تحبيني</div>
         </div>
-        <div class="time-box">
-          <span class="time-num" id="hours">00</span>
-          <span class="time-label">ساعات</span>
+
+        <div class="photo-card">
+          <div class="pin-clip"></div>
+          <div class="photo-frame">
+            <img src="photo2.jpg" alt="المنزل الجميل تاعنا" onerror="this.style.display='none'; this.parentElement.textContent='photo2.jpg';" />
+          </div>
+          <div class="photo-caption">المنزل الجميل تاعنا</div>
         </div>
-        <div class="time-box">
-          <span class="time-num" id="minutes">00</span>
-          <span class="time-label">دقائق</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="seconds">00</span>
-          <span class="time-label">ثواني</span>
+
+        <div class="photo-card">
+          <div class="pin-clip"></div>
+          <div class="photo-frame">
+            <img src="photo3.jpg" alt="قلبنا المشترك" onerror="this.style.display='none'; this.parentElement.textContent='photo3.jpg';" />
+          </div>
+          <div class="photo-caption">قلبنا المشترك</div>
         </div>
       </div>
-      <p class="status-note" id="statusNote">كل ثانية تقرّبنا أكثر من لحظتك المميزة يا سيرين.</p>
-    </section>
 
-    <section class="actions">
-      <button class="btn-celebrate" id="celebrateBtn" type="button">🎉 احتفل معي الآن</button>
-      <button class="btn-music" id="musicBtn" type="button">🎵 شغّل الموسيقى</button>
-    </section>
+      <div class="line-row">
+        <div class="photo-card">
+          <div class="pin-clip"></div>
+          <div class="photo-frame">
+            <img src="photo4.jpg" alt="صورة بقات عالقة في مخي" onerror="this.style.display='none'; this.parentElement.textContent='photo4.jpg';" />
+          </div>
+          <div class="photo-caption">صورة بقات عالقة في مخي</div>
+        </div>
 
-    <section class="glass-card letter">
-      <h2>💌 رسالتي ليك يا سيرين</h2>
-      <p>
-        أتمنى أن يحمل لكِ عامك الجديد طمأنينة تشبه قلبك الطيب، وضحكات لا تنطفئ، وأياماً دافئة مليئة بكل ما تحبين وتستحقين.
+        <div class="photo-card">
+          <div class="pin-clip"></div>
+          <div class="photo-frame">
+            <img src="photo5.jpg" alt="ذكرى 5" onerror="this.style.display='none'; this.parentElement.textContent='photo5.jpg';" />
+          </div>
+          <div class="photo-caption">ذكرى 5 💖</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="back-area">
+      <button class="back-btn" type="button" onclick="goScreen('screen-welcome')">back</button>
+    </div>
+  </section>
+
+  <!-- قسم كتابة وإضافة مميزات سيرين -->
+  <section class="screen" id="screen-traits">
+    <h2 class="section-heading">✨ مميزات سيرين 🌷</h2>
+    <div class="traits-panel">
+      <p style="text-align:center; font-size:0.9rem; color: var(--gold);">
+        اكتب هنا مميزاتها وأضفها للقائمة لتجربها وتنسخها بسهولة
       </p>
-      <div class="signature">بكل محبة وتقدير ♡</div>
-    </section>
-  </main>
+
+      <div class="input-row">
+        <input
+          type="text"
+          id="traitInput"
+          class="trait-input"
+          placeholder="اكتب ميزة جديدة هنا..."
+          onkeydown="if(event.key==='Enter') addTrait()"
+        />
+        <button class="add-trait-btn" type="button" onclick="addTrait()">إضافة</button>
+      </div>
+
+      <ul class="trait-list" id="traitList"></ul>
+
+      <div style="margin-top: 14px; text-align: center;">
+        <button class="nav-btn" type="button" style="padding: 9px 16px; font-size: 0.88rem;" onclick="copyTraitsList()">
+          📋 نسخ المميزات
+        </button>
+      </div>
+    </div>
+
+    <div class="back-area">
+      <button class="back-btn" type="button" onclick="goScreen('screen-welcome')">back</button>
+    </div>
+  </section>
+
+  <!-- القسم الرئيسي الخاص بالرسالة الموجهة لسيرين -->
+  <section class="screen" id="screen-letter">
+    <h2 class="section-heading">💌 رسالتي ليك يا سيرين ❤️</h2>
+    <div class="letter-frame">
+      <p class="letter-text" id="personalLetter">
+        يا سيرين، وجودك في حياتي نعمة كبيرة نحمد ربي عليها في كل وقت. في يوم 21 ديسمبر نتمنى لك راحة البال، وفرحة تدوم، وأياماً حلوة تشبه قلبك الطيب وتبقى بيننا أحلى الذكريات دائماً ❤️✨
+      </p>
+    </div>
+
+    <div class="back-area">
+      <button class="back-btn" type="button" onclick="goScreen('screen-welcome')">back</button>
+    </div>
+  </section>
 
   <script>
-    const heartsLayer = document.getElementById('heartsLayer');
-    const heartSymbols = ['♥', '♡', '✦', '❥'];
-    for (let i = 0; i < 16; i++) {
-      const el = document.createElement('span');
-      el.className = 'floating-heart';
-      el.textContent = heartSymbols[i % heartSymbols.length];
-      el.style.left = `${(i * 6.5) % 96}%`;
-      el.style.fontSize = `${14 + (i % 4) * 5}px`;
-      el.style.animationDuration = `${8 + (i % 6) * 2.2}s`;
-      el.style.animationDelay = `${-(i * 1.3)}s`;
-      heartsLayer.appendChild(el);
+    function goScreen(targetId) {
+      document.querySelectorAll('.screen').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(targetId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function getTargetDate() {
-      const now = new Date();
-      let year = now.getFullYear();
-      let target = new Date(year, 11, 21, 0, 0, 0);
-      if (now > new Date(year, 11, 21, 23, 59, 59)) {
-        target = new Date(year + 1, 11, 21, 0, 0, 0);
-      }
-      return target;
-    }
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const offsetY = Math.max(-28, Math.min(28, (y - lastScrollY) * 0.45));
+      document.documentElement.style.setProperty('--parallax-y', `${-offsetY}px`);
+    }, { passive: true });
 
-    const targetDate = getTargetDate();
-    const daysEl = document.getElementById('days');
-    const hoursEl = document.getElementById('hours');
-    const minutesEl = document.getElementById('minutes');
-    const secondsEl = document.getElementById('seconds');
-    const headingEl = document.getElementById('countdownHeading');
-    const statusNoteEl = document.getElementById('statusNote');
+    window.addEventListener('touchmove', (e) => {
+      if (!e.touches.length) return;
+      const t = e.touches[0];
+      const nx = ((t.clientX / window.innerWidth) - 0.5) * -22;
+      const ny = ((t.clientY / window.innerHeight) - 0.5) * -22;
+      document.documentElement.style.setProperty('--parallax-x', `${nx.toFixed(1)}px`);
+      document.documentElement.style.setProperty('--parallax-y', `${ny.toFixed(1)}px`);
+    }, { passive: true });
 
     function updateCountdown() {
       const now = new Date();
-      const isBirthdayToday = now.getMonth() === 11 && now.getDate() === 21;
-      const diff = targetDate - now;
+      let target = new Date(now.getFullYear(), 11, 21, 0, 0, 0);
+      if (now > new Date(now.getFullYear(), 11, 21, 23, 59, 59)) {
+        target = new Date(now.getFullYear() + 1, 11, 21, 0, 0, 0);
+      }
 
-      if (isBirthdayToday) {
-        headingEl.textContent = '🎉 اليوم هو 21 ديسمبر! يومك المميز يا سيرين 🎉';
-        statusNoteEl.textContent = 'كل عام وأنتِ بخير يا سيرين، يومك مليء بالحب والفرح والسرور ♥';
-        daysEl.textContent = '00';
-        hoursEl.textContent = '00';
-        minutesEl.textContent = '00';
-        secondsEl.textContent = '00';
+      const isBirthday = now.getMonth() === 11 && now.getDate() === 21;
+      const heading = document.getElementById('countdownHeading');
+
+      if (isBirthday) {
+        heading.textContent = '🎉 اليوم هو 21 ديسمبر! كل عام وأنت حبيبتي يا سيرين 🎉';
+        ['cd-d', 'cd-h', 'cd-m', 'cd-s'].forEach(id => document.getElementById(id).textContent = '00');
         return;
       }
 
-      if (diff <= 0) {
-        daysEl.textContent = '00';
-        hoursEl.textContent = '00';
-        minutesEl.textContent = '00';
-        secondsEl.textContent = '00';
-        return;
-      }
-
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      daysEl.textContent = String(d).padStart(2, '0');
-      hoursEl.textContent = String(h).padStart(2, '0');
-      minutesEl.textContent = String(m).padStart(2, '0');
-      secondsEl.textContent = String(s).padStart(2, '0');
+      heading.textContent = '⏳ الوقت المتبقي ليوم 21 ديسمبر';
+      const diff = Math.max(0, target - now);
+      document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
-
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    const celebrateBtn = document.getElementById('celebrateBtn');
-    const burstEmojis = ['💖', '✨', '🌹', '🎉', '🎂', '💫'];
-    celebrateBtn.addEventListener('click', (e) => {
-      const rect = celebrateBtn.getBoundingClientRect();
-      const baseX = e.clientX || rect.left + rect.width / 2;
-      const baseY = e.clientY || rect.top + rect.height / 2;
-      for (let i = 0; i < 10; i++) {
-        const spark = document.createElement('span');
-        spark.className = 'sparkle-burst';
-        spark.textContent = burstEmojis[i % burstEmojis.length];
-        spark.style.left = `${baseX + (Math.random() * 120 - 60)}px`;
-        spark.style.top = `${baseY + (Math.random() * 40 - 20)}px`;
-        document.body.appendChild(spark);
-        setTimeout(() => spark.remove(), 1100);
-      }
-    });
-
-    let audioCtx = null;
-    let musicTimer = null;
-    let isPlaying = false;
-    const musicBtn = document.getElementById('musicBtn');
-    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
-    let step = 0;
-
-    function playSoftNote(freq) {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.75);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.78);
-    }
-
-    musicBtn.addEventListener('click', () => {
-      if (!isPlaying) {
-        isPlaying = true;
-        musicBtn.textContent = '⏸ أوقف الموسيقى';
-        playSoftNote(melody[step % melody.length]);
-        step++;
-        musicTimer = setInterval(() => {
-          playSoftNote(melody[step % melody.length]);
-          step++;
-        }, 700);
-      } else {
-        isPlaying = false;
-        musicBtn.textContent = '🎵 شغّل الموسيقى';
-        clearInterval(musicTimer);
-      }
-    });
-  </script>
-</body>
-</html>
+    const TRAIT_STORAGE = 'sirine_traits_li
